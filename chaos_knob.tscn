@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dqet8wmq01ql3"]
+
+[ext_resource type="Script" uid="uid://ix1yuyjdun66" path="res://chaos_knob.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://c5cb0oktqaw3u" path="res://knobs/1.png" id="2_c5fvs"]
+[ext_resource type="Texture2D" uid="uid://xso3oqjwt62b" path="res://knobs/2.png" id="3_6k8xi"]
+[ext_resource type="Texture2D" uid="uid://rkcm753i6hgl" path="res://knobs/3.png" id="4_e108u"]
+[ext_resource type="Texture2D" uid="uid://bjjlk0pe7lr81" path="res://knobs/4.png" id="5_fp603"]
+[ext_resource type="Texture2D" uid="uid://uub5vuc5fgck" path="res://knobs/5.png" id="6_7cuqr"]
+[ext_resource type="Texture2D" uid="uid://cdvfcfse8d242" path="res://knobs/6.png" id="7_ufx3f"]
+[ext_resource type="Texture2D" uid="uid://bkomvmhwn6w6v" path="res://knobs/7.png" id="8_nefad"]
+[ext_resource type="Texture2D" uid="uid://bvb7vnju4i5ub" path="res://knobs/8.png" id="9_62jin"]
+[ext_resource type="Texture2D" uid="uid://c1nvqvvhffyqw" path="res://knobs/9.png" id="10_yl3t0"]
+[ext_resource type="Texture2D" uid="uid://bq1pp2ibckoo2" path="res://knobs/10.png" id="11_0h3ao"]
+[ext_resource type="Texture2D" uid="uid://dcugo4sraqil7" path="res://knobs/11.png" id="12_ystyq"]
+
+[node name="ChaosKnob" type="Control" unique_id=36220566]
+custom_minimum_size = Vector2(160, 200)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 160.0
+offset_bottom = 200.0
+mouse_default_cursor_shape = 2
+script = ExtResource("1_script")
+sprites = Array[Texture2D]([ExtResource("2_c5fvs"), ExtResource("3_6k8xi"), ExtResource("4_e108u"), ExtResource("5_fp603"), ExtResource("6_7cuqr"), ExtResource("7_ufx3f"), ExtResource("8_nefad"), ExtResource("9_62jin"), ExtResource("10_yl3t0"), ExtResource("11_0h3ao"), ExtResource("12_ystyq")])
+
+[node name="Dial" type="TextureRect" parent="." unique_id=763952363]
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 160.0
+mouse_filter = 2
+texture = ExtResource("2_c5fvs")
+expand_mode = 1
+stretch_mode = 5

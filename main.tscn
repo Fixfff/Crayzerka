@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://blmck0nk7mvgy"]
+
+[ext_resource type="PackedScene" uid="uid://csif6fayivbuq" path="res://player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://dqet8wmq01ql3" path="res://chaos_knob.tscn" id="2_knob"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(5888, 64)
+
+[node name="Main" type="Node2D" unique_id=1262289049]
+
+[node name="Baseplate" type="StaticBody2D" parent="." unique_id=340867500]
+position = Vector2(640, 620)
+
+[node name="Polygon2D" type="Polygon2D" parent="Baseplate" unique_id=1342614958]
+position = Vector2(13, 0)
+scale = Vector2(5.111111, 1)
+color = Color(0.3, 0.4, 0.5, 1)
+polygon = PackedVector2Array(-576, -32, 576, -32, 576, 32, -576, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Baseplate" unique_id=649964704]
+position = Vector2(13, 0)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Player" parent="." unique_id=717850845 instance=ExtResource("1_player")]
+position = Vector2(640, 450)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=518129261]
+process_callback = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1528946719]
+
+[node name="ChaosKnob" parent="HUD" unique_id=1292702094 instance=ExtResource("2_knob")]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -189.0
+offset_right = 176.0
+offset_bottom = 11.0
+grow_vertical = 0
