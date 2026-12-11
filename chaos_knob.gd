@@ -3,7 +3,6 @@ extends Control
 
 signal value_changed(value: int)
 
-## Add the sprites in order, from 1 to 11.
 @export var sprites: Array[Texture2D] = [null, null, null, null, null, null, null, null, null, null, null]:
 	set(new_sprites):
 		sprites = new_sprites
@@ -31,7 +30,6 @@ func _gui_input(event: InputEvent) -> void:
 	if Engine.is_editor_hint():
 		return
 
-	# Godot keeps sending drag events here until the mouse is released.
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		dragging = false
 		if event.pressed:
@@ -50,7 +48,6 @@ func _gui_input(event: InputEvent) -> void:
 		var angle := offset.angle()
 		var change := wrapf(angle - last_angle, -PI, PI)
 		last_angle = angle
-		# Each of the 10 steps takes 27 degrees of rotation.
 		drag_value = clampf(drag_value + rad_to_deg(change) / 27.0, 1.0, 11.0)
 		value = roundi(drag_value)
 		accept_event()

@@ -25,6 +25,7 @@ shape = SubResource("RectangleShape2D_floor")
 position = Vector2(640, 450)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=518129261]
+position = Vector2(0, -90)
 process_callback = 0
 position_smoothing_enabled = true
 position_smoothing_speed = 7.0
@@ -32,11 +33,12 @@ position_smoothing_speed = 7.0
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1528946719]
 
 [node name="ChaosKnob" parent="HUD" unique_id=1292702094 instance=ExtResource("2_knob")]
+unique_name_in_owner = true
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = -189.0
-offset_right = 176.0
-offset_bottom = 11.0
+offset_left = 14.0
+offset_top = -177.0
+offset_right = 174.0
+offset_bottom = 23.0
 grow_vertical = 0
