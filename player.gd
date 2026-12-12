@@ -27,6 +27,7 @@ var coyote_time_left := 0.0
 var jump_buffer_left := 0.0
 var squash_tween: Tween
 var highest_air_position := 0.0
+var platform_drop_time := 0.0
 
 
 func _ready() -> void:
@@ -42,6 +43,7 @@ func _physics_process(delta: float) -> void:
 		highest_air_position = minf(highest_air_position, global_position.y)
 	apply_knob_settings(knob.value)
 	update_jump_timers(delta)
+	update_platform_drop(delta)
 	move_horizontal(delta)
 	apply_gravity(delta)
 	try_jump()
@@ -55,6 +57,21 @@ func _physics_process(delta: float) -> void:
 		var height_amount := clampf(fall_height / 450.0, 0.0, 1.0)
 		var squash := minf(0.06 + height_amount * 0.1 + impact * 0.12 + chaos * 0.12, 0.38)
 		play_squash(Vector2(1.0 + squash, 1.0 - squash))
+
+
+func update_platform_drop(delta: float) -> void:
+	platform_drop_time = maxf(platform_drop_time - delta, 0.0)
+	if Input.is_action_pressed("move_down"):
+		platform_drop_time = 0.25
+		if is_on_floor():
+			for index in get_slide_collision_count():
+				var collision := get_slide_collision(index)
+				var layer := PhysicsServer2D.body_get_collision_layer(collision.get_collider_rid())
+				if collision.get_normal().dot(up_direction) > 0.7 and layer & 2:
+					velocity.y = maxf(velocity.y, 60.0)
+					coyote_time_left = 0.0
+					jump_buffer_left = 0.0
+	set_collision_mask_value(2, platform_drop_time <= 0.0)
 
 
 func play_squash(shape: Vector2) -> void:

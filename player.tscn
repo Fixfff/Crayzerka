@@ -197,6 +197,7 @@ animations = [{
 size = Vector2(58, 64)
 
 [node name="Player" type="CharacterBody2D" unique_id=2010020556]
+collision_mask = 3
 script = ExtResource("1_script")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1957812184]
