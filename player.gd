@@ -16,6 +16,7 @@ extends CharacterBody2D
 @export_group("Animation")
 @export_range(1.0, 30.0) var walk_max_fps := 12.0
 @export_range(1.0, 3000.0) var walk_speed_cap := 700.0
+@export_range(1.0, 30.0) var run_max_fps := 16.0
 
 @onready var knob = %ChaosKnob
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -83,6 +84,13 @@ func update_animation() -> void:
 	if movement_speed < 10.0:
 		sprite.speed_scale = 1.0
 		sprite.play("Idle")
+		return
+
+	if movement_speed >= walk_speed_cap:
+		var run_amount := clampf((movement_speed - walk_speed_cap) / walk_speed_cap, 0.0, 1.0)
+		var run_fps := lerpf(minf(10.0, run_max_fps), run_max_fps, run_amount)
+		sprite.speed_scale = run_fps / sprite.sprite_frames.get_animation_speed("Running")
+		sprite.play("Running")
 		return
 
 	var walk_amount := clampf(movement_speed / walk_speed_cap, 0.0, 1.0)
