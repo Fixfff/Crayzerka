@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal died
+
 @export_group("Movement")
 @export var speed := 1100.0
 @export var acceleration := 850.0
@@ -28,6 +30,7 @@ var jump_buffer_left := 0.0
 var squash_tween: Tween
 var highest_air_position := 0.0
 var platform_drop_time := 0.0
+var dead := false
 
 
 func _ready() -> void:
@@ -49,6 +52,9 @@ func _physics_process(delta: float) -> void:
 	try_jump()
 	var landing_speed := velocity.y
 	move_and_slide()
+	check_spikes()
+	if dead:
+		return
 	update_animation()
 	if not was_on_floor and is_on_floor() and landing_speed > 0.0:
 		var fall_height := maxf(global_position.y - highest_air_position, 0.0)
@@ -57,6 +63,32 @@ func _physics_process(delta: float) -> void:
 		var height_amount := clampf(fall_height / 450.0, 0.0, 1.0)
 		var squash := minf(0.06 + height_amount * 0.1 + impact * 0.12 + chaos * 0.12, 0.38)
 		play_squash(Vector2(1.0 + squash, 1.0 - squash))
+
+
+func check_spikes() -> void:
+	for index in get_slide_collision_count():
+		var collision := get_slide_collision(index)
+		var layer := PhysicsServer2D.body_get_collision_layer(collision.get_collider_rid())
+		if layer & 4:
+			die()
+			return
+
+
+func die() -> void:
+	if dead:
+		return
+	dead = true
+	velocity = Vector2.ZERO
+	set_physics_process(false)
+	if squash_tween != null:
+		squash_tween.kill()
+	set_sprite_shape(Vector2.ONE)
+	sprite.speed_scale = 1.0
+	sprite.play("Death")
+	$CollisionShape2D.set_deferred("disabled", true)
+	died.emit()
+	await sprite.animation_finished
+	sprite.hide()
 
 
 func update_platform_drop(delta: float) -> void:
