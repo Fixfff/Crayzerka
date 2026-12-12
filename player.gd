@@ -12,25 +12,83 @@ extends CharacterBody2D
 @export var jump_strength := 780.0
 @export var gravity := 2200.0
 @export var max_fall_speed := 1250.0
+
+@export_group("Animation")
+@export_range(1.0, 30.0) var walk_max_fps := 12.0
+@export_range(1.0, 3000.0) var walk_speed_cap := 700.0
+
 @onready var knob = %ChaosKnob
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var normal_sprite_scale := sprite.scale
+@onready var normal_sprite_position := sprite.position
 
 var coyote_time_left := 0.0
 var jump_buffer_left := 0.0
+var squash_tween: Tween
+var highest_air_position := 0.0
 
 
 func _ready() -> void:
-	sprite.play()
+	highest_air_position = global_position.y
+	sprite.play("Idle")
 
 
 func _physics_process(delta: float) -> void:
+	var was_on_floor := is_on_floor()
+	if was_on_floor:
+		highest_air_position = global_position.y
+	else:
+		highest_air_position = minf(highest_air_position, global_position.y)
 	apply_knob_settings(knob.value)
 	update_jump_timers(delta)
 	move_horizontal(delta)
 	apply_gravity(delta)
 	try_jump()
+	var landing_speed := velocity.y
 	move_and_slide()
-	print(knob.value)
+	update_animation()
+	if not was_on_floor and is_on_floor() and landing_speed > 0.0:
+		var fall_height := maxf(global_position.y - highest_air_position, 0.0)
+		var chaos := clampf((knob.value - 1.0) / 10.0, 0.0, 1.0)
+		var impact := clampf(landing_speed / 2000.0, 0.0, 1.0)
+		var height_amount := clampf(fall_height / 450.0, 0.0, 1.0)
+		var squash := minf(0.06 + height_amount * 0.1 + impact * 0.12 + chaos * 0.12, 0.38)
+		play_squash(Vector2(1.0 + squash, 1.0 - squash))
+
+
+func play_squash(shape: Vector2) -> void:
+	if squash_tween != null:
+		squash_tween.kill()
+	set_sprite_shape(shape)
+	var duration := lerpf(0.18, 0.3, clampf(absf(shape.y - 1.0) / 0.38, 0.0, 1.0))
+	squash_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	squash_tween.tween_method(set_sprite_shape, shape, Vector2.ONE, duration).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func set_sprite_shape(shape: Vector2) -> void:
+	sprite.scale = normal_sprite_scale * shape
+	var texture := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+	var foot_height := sprite.offset.y + texture.get_height() * 0.5
+	sprite.position = normal_sprite_position
+	sprite.position.y += foot_height * (normal_sprite_scale.y - sprite.scale.y)
+
+
+func update_animation() -> void:
+	if not is_on_floor():
+		sprite.speed_scale = 1.0
+		sprite.play("Jump")
+		return
+
+	var movement_speed := absf(velocity.x)
+	if movement_speed < 10.0:
+		sprite.speed_scale = 1.0
+		sprite.play("Idle")
+		return
+
+	var walk_amount := clampf(movement_speed / walk_speed_cap, 0.0, 1.0)
+	var walk_fps := lerpf(minf(4.0, walk_max_fps), walk_max_fps, walk_amount)
+	sprite.speed_scale = walk_fps / sprite.sprite_frames.get_animation_speed("Walk")
+	sprite.play("Walk")
 
 
 func update_jump_timers(delta: float) -> void:
@@ -83,6 +141,10 @@ func try_jump() -> void:
 		velocity.y = -jump_strength
 		jump_buffer_left = 0.0
 		coyote_time_left = 0.0
+		var jump_height := jump_strength * jump_strength / (2.0 * gravity)
+		var chaos := clampf((knob.value - 1.0) / 10.0, 0.0, 1.0)
+		var stretch := minf(0.1 + clampf(jump_height / 450.0, 0.0, 1.0) * 0.1 + chaos * 0.12, 0.32)
+		play_squash(Vector2(1.0 - stretch * 0.65, 1.0 + stretch))
 
 	if not Input.is_action_pressed("jump"):
 		velocity.y = maxf(velocity.y, -jump_strength * 0.5)
