@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ujg27hfk721o"
-path="res://.godot/imported/StarA_A_k_Company_4.png-de43164338430b8f6cdd1e11df179999.ctex"
+uid="uid://c5fm6b3g6hf51"
+path="res://.godot/imported/New Piskel (16) (1).png-751cad0f9f63531b18f7483053a29ad9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://knobs/StarA_A_k_Company_4.png"
-dest_files=["res://.godot/imported/StarA_A_k_Company_4.png-de43164338430b8f6cdd1e11df179999.ctex"]
+source_file="res://tilesets/New Piskel (16) (1).png"
+dest_files=["res://.godot/imported/New Piskel (16) (1).png-751cad0f9f63531b18f7483053a29ad9.ctex"]
 
 [params]
 

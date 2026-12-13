@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://dsoft7xjk0ljv"]
+
+[ext_resource type="Texture2D" uid="uid://clu0dnm8iae5k" path="res://New_Piskel_1.png" id="1_luqgl"]
+[ext_resource type="Script" uid="uid://lukw6htmolm1" path="res://checkpoint.gd" id="2_checkpoint"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6hke"]
+atlas = ExtResource("1_luqgl")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tnhlw"]
+atlas = ExtResource("1_luqgl")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s20m7"]
+atlas = ExtResource("1_luqgl")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q25r3"]
+atlas = ExtResource("1_luqgl")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4eun3"]
+atlas = ExtResource("1_luqgl")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8twhp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r6hke")
+}],
+"loop": 1,
+"name": &"Nottaken",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tnhlw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s20m7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q25r3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4eun3")
+}],
+"loop": 0,
+"name": &"Up",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8twhp"]
+size = Vector2(32, 36)
+
+[node name="Checkpoint" type="Area2D" unique_id=343994799]
+scale = Vector2(2, 2)
+collision_layer = 0
+script = ExtResource("2_checkpoint")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2031115405]
+sprite_frames = SubResource("SpriteFrames_8twhp")
+animation = &"Nottaken"
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1287702005]
+position = Vector2(0, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=315807428]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_8twhp")

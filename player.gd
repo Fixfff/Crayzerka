@@ -24,6 +24,7 @@ signal died
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var normal_sprite_scale := sprite.scale
 @onready var normal_sprite_position := sprite.position
+@onready var respawn_position := global_position
 
 var coyote_time_left := 0.0
 var jump_buffer_left := 0.0
@@ -39,6 +40,11 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if dead:
+		velocity.y = minf(velocity.y + gravity * 1.5 * delta, max_fall_speed)
+		move_and_slide()
+		return
+
 	var was_on_floor := is_on_floor()
 	if was_on_floor:
 		highest_air_position = global_position.y
@@ -78,8 +84,7 @@ func die() -> void:
 	if dead:
 		return
 	dead = true
-	velocity = Vector2.ZERO
-	set_physics_process(false)
+	velocity.x = 0.0
 	if squash_tween != null:
 		squash_tween.kill()
 	set_sprite_shape(Vector2.ONE)
@@ -89,6 +94,28 @@ func die() -> void:
 	died.emit()
 	await sprite.animation_finished
 	sprite.hide()
+	set_physics_process(false)
+	await get_tree().create_timer(0.2, false, true).timeout
+	respawn()
+
+
+func respawn() -> void:
+	global_position = respawn_position
+	velocity = Vector2.ZERO
+	coyote_time_left = 0.0
+	jump_buffer_left = 0.0
+	platform_drop_time = 0.0
+	highest_air_position = global_position.y
+	set_collision_mask_value(2, true)
+	$CollisionShape2D.set_deferred("disabled", false)
+	sprite.play("Idle")
+	sprite.show()
+	reset_physics_interpolation()
+	var camera := get_node_or_null("Camera2D") as Camera2D
+	if camera != null:
+		camera.reset_smoothing()
+	dead = false
+	set_physics_process(true)
 
 
 func update_platform_drop(delta: float) -> void:
