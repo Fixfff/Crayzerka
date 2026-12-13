@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://docjqjba3ekdt"]
+
+[ext_resource type="Texture2D" uid="uid://cff3g7uxwyqrw" path="res://Sprites/New Piskel (20).png" id="1_ye2uk"]
+[ext_resource type="Texture2D" uid="uid://eo08v3unx1jg" path="res://Sprites/New Piskel (19).png" id="2_o6fnk"]
+[ext_resource type="Script" path="res://timer.gd" id="3_timer"]
+
+[node name="Timer" type="Node2D" unique_id=1021830461 node_paths=PackedStringArray("display")]
+scale = Vector2(2, 2)
+script = ExtResource("3_timer")
+display = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1924390242]
+position = Vector2(8, 1.5)
+texture = ExtResource("1_ye2uk")
+
+[node name="Digit1" type="Sprite2D" parent="Sprite2D" unique_id=2017805998]
+position = Vector2(-32, -0.5)
+texture = ExtResource("2_o6fnk")
+hframes = 5
+vframes = 2
+
+[node name="Digit2" type="Sprite2D" parent="Sprite2D" unique_id=1682039312]
+position = Vector2(-12, -0.5)
+texture = ExtResource("2_o6fnk")
+hframes = 5
+vframes = 2
+
+[node name="Digit3" type="Sprite2D" parent="Sprite2D" unique_id=373704254]
+position = Vector2(12, -0.5)
+texture = ExtResource("2_o6fnk")
+hframes = 5
+vframes = 2
+
+[node name="Digit4" type="Sprite2D" parent="Sprite2D" unique_id=667964347]
+position = Vector2(32, -0.5)
+texture = ExtResource("2_o6fnk")
+hframes = 5
+vframes = 2

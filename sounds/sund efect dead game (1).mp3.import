@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d08832a7tgsum"
+path="res://.godot/imported/sund efect dead game (1).mp3-29ea90dd6f9e912962af03226f790daf.mp3str"
+
+[deps]
+
+source_file="res://sounds/sund efect dead game (1).mp3"
+dest_files=["res://.godot/imported/sund efect dead game (1).mp3-29ea90dd6f9e912962af03226f790daf.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

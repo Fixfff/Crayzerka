@@ -1,13 +1,9 @@
 [gd_scene format=3 uid="uid://dsoft7xjk0ljv"]
 
-[ext_resource type="Texture2D" uid="uid://clu0dnm8iae5k" path="res://New_Piskel_1.png" id="1_luqgl"]
+[ext_resource type="Texture2D" uid="uid://clu0dnm8iae5k" path="res://Sprites/New_Piskel_1.png" id="1_luqgl"]
 [ext_resource type="Script" uid="uid://lukw6htmolm1" path="res://checkpoint.gd" id="2_checkpoint"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r6hke"]
-atlas = ExtResource("1_luqgl")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tnhlw"]
 atlas = ExtResource("1_luqgl")
 region = Rect2(0, 0, 32, 32)
 
@@ -35,7 +31,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_tnhlw")
+"texture": SubResource("AtlasTexture_r6hke")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_s20m7")

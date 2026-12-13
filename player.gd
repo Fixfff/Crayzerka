@@ -20,6 +20,9 @@ signal died
 @export_range(1.0, 3000.0) var walk_speed_cap := 700.0
 @export_range(1.0, 30.0) var run_max_fps := 16.0
 
+@export_group("Footsteps")
+@export_range(0.05, 1.0) var step_interval := 0.35
+
 @onready var knob = %ChaosKnob
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var normal_sprite_scale := sprite.scale
@@ -31,6 +34,7 @@ var jump_buffer_left := 0.0
 var squash_tween: Tween
 var highest_air_position := 0.0
 var platform_drop_time := 0.0
+var step_time := 0.0
 var dead := false
 
 
@@ -62,7 +66,9 @@ func _physics_process(delta: float) -> void:
 	if dead:
 		return
 	update_animation()
+	update_footsteps(delta)
 	if not was_on_floor and is_on_floor() and landing_speed > 0.0:
+		$LandingSound.play()
 		var fall_height := maxf(global_position.y - highest_air_position, 0.0)
 		var chaos := clampf((knob.value - 1.0) / 10.0, 0.0, 1.0)
 		var impact := clampf(landing_speed / 2000.0, 0.0, 1.0)
@@ -80,17 +86,34 @@ func check_spikes() -> void:
 			return
 
 
+func update_footsteps(delta: float) -> void:
+	var movement_speed := absf(get_real_velocity().x)
+	if not is_on_floor() or movement_speed < 10.0:
+		step_time = 0.0
+		$FootstepSound.stop()
+		return
+	step_time += delta
+	var interval := step_interval / sqrt(movement_speed / walk_speed_cap)
+	if step_time >= interval:
+		step_time = 0.0
+		$FootstepSound.play()
+
+
 func die() -> void:
 	if dead:
 		return
 	dead = true
 	velocity.x = 0.0
+	step_time = 0.0
+	$FootstepSound.stop()
+	platform_drop_time = 0.0
+	set_collision_mask_value(2, true)
 	if squash_tween != null:
 		squash_tween.kill()
 	set_sprite_shape(Vector2.ONE)
 	sprite.speed_scale = 1.0
 	sprite.play("Death")
-	$CollisionShape2D.set_deferred("disabled", true)
+	$DeathSound.play()
 	died.emit()
 	await sprite.animation_finished
 	sprite.hide()
@@ -107,7 +130,6 @@ func respawn() -> void:
 	platform_drop_time = 0.0
 	highest_air_position = global_position.y
 	set_collision_mask_value(2, true)
-	$CollisionShape2D.set_deferred("disabled", false)
 	sprite.play("Idle")
 	sprite.show()
 	reset_physics_interpolation()
@@ -223,6 +245,7 @@ func apply_gravity(delta: float) -> void:
 func try_jump() -> void:
 	if jump_buffer_left > 0.0 and coyote_time_left > 0.0:
 		velocity.y = -jump_strength
+		$JumpSound.play()
 		jump_buffer_left = 0.0
 		coyote_time_left = 0.0
 		var jump_height := jump_strength * jump_strength / (2.0 * gravity)
