@@ -2,10 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://cff3g7uxwyqrw" path="res://Sprites/New Piskel (20).png" id="1_ye2uk"]
 [ext_resource type="Texture2D" uid="uid://eo08v3unx1jg" path="res://Sprites/New Piskel (19).png" id="2_o6fnk"]
-[ext_resource type="Script" path="res://timer.gd" id="3_timer"]
+[ext_resource type="Script" uid="uid://crxn8tgpxgwjt" path="res://timer.gd" id="3_timer"]
 
 [node name="Timer" type="Node2D" unique_id=1021830461 node_paths=PackedStringArray("display") groups=["run_timer"]]
-scale = Vector2(2, 2)
+scale = Vector2(1.7, 1.7)
 script = ExtResource("3_timer")
 display = NodePath("Sprite2D")
 
