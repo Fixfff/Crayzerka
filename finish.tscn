@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://bcuobrhmw4bpf"]
+
+[ext_resource type="Texture2D" uid="uid://htlxr3y3lgxo" path="res://Sprites/New_Piskel_1 (1).png" id="1_yp4eo"]
+[ext_resource type="Script" path="res://checkpoint.gd" id="2_checkpoint"]
+[ext_resource type="AudioStream" path="res://sounds/Finish.mp3" id="3_finish_sound"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bt3yw"]
+atlas = ExtResource("1_yp4eo")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_se5xy"]
+atlas = ExtResource("1_yp4eo")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfp72"]
+atlas = ExtResource("1_yp4eo")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ggktp"]
+atlas = ExtResource("1_yp4eo")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hd5p8"]
+atlas = ExtResource("1_yp4eo")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8twhp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bt3yw")
+}],
+"loop": 1,
+"name": &"Nottaken",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_se5xy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfp72")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ggktp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hd5p8")
+}],
+"loop": 0,
+"name": &"Up",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8twhp"]
+size = Vector2(44, 49.25)
+
+[node name="Finish" type="Area2D" unique_id=192263264]
+scale = Vector2(2, 2)
+collision_layer = 0
+script = ExtResource("2_checkpoint")
+is_finish = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2043368976]
+sprite_frames = SubResource("SpriteFrames_8twhp")
+animation = &"Nottaken"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=357863484]
+position = Vector2(0, -8.375)
+shape = SubResource("RectangleShape2D_8twhp")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1914511450]
+position = Vector2(0, -16)
+
+[node name="ActivationSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_finish_sound")
+volume_db = -10.0
